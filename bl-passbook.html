@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="bl-passbook-version" content="5">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#F2F3FA">
 <title>Project Passbook</title>
@@ -1423,6 +1424,14 @@ Object.assign(STR.ta, {
   noPhone:'ஒப்பந்ததாரரின் தொலைபேசி எண் இல்லை.'
 });
 var SENTK = 'blpb_sent';
+function feat(k){ return !(P && P.o && P.o[k]===0); }
+/* handover countdown for payloads made before BuildLedger v130: target date + latest phase end */
+function hdOf(){
+  if(P.hd) return P.hd;
+  if(P.o && P.o.hcd===0) return null;
+  var t = (P.c||{}).ed || '', e = (P.ph||[]).reduce(function(m, r){ return (r[2]!=='Cancelled' && hasD(r[5]) && r[5] > m) ? r[5] : m; }, '');
+  return (hasD(t) || hasD(e)) ? {t:t, e:e, h:'', dl:[]} : null;
+}
 function sentGet(){ try{ return JSON.parse(localStorage.getItem(SENTK)||'{}')||{}; }catch(e){ return {}; } }
 function sentSet(k, v){ try{ var s = sentGet(); s[k] = v; localStorage.setItem(SENTK, JSON.stringify(s)); }catch(e){} }
 function isoToday(){ var t = new Date(), p = function(x){ return String(x).padStart(2,'0'); }; return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()); }
@@ -1599,7 +1608,7 @@ function stageBar(K){
 
 /* ── 5 · handover countdown ───────────────────────────────────────── */
 function hcdCard(){
-  var hd = P.hd; if(!hd) return '';
+  var hd = hdOf(); if(!hd) return '';
   if(hasD(hd.h)) return '<div class="hcd done noprint"><div class="hcd-i">🎉</div><div><div class="eb2">'+T('handedOver','Handed over')+'</div><div class="t1">'+fmtD(hd.h)+'</div></div></div>';
   var tgt = parseD(hd.t), exp = parseD(hd.e) || tgt; if(!exp) return '';
   var left = daysBetween(exp, todayD()), slip = (tgt && hasD(hd.e)) ? daysBetween(exp, tgt) : 0;
@@ -1864,7 +1873,7 @@ function render(){
       +   '<div class="nm">'+esc(nd.name)+'</div><div class="wh">'+when+' · '+fmtD(nd.due)+'</div></div>'
       + '<div class="amt"><b class="num">'+fmt(nd.amount)+'</b>'
       +   '<a class="btn pri" href="#payNowSec" style="--a:'+acc+'">'+T('payNow','Pay Now')+' →</a>'
-      +   (P.o && P.o.cal && !overdue ? '<button class="calb" style="--c:'+acc+';display:block;margin:7px 0 0 auto;white-space:nowrap" onclick="addCal()">📅 '+T('remindMe','Remind me')+'</button>' : '')
+      +   (feat('cal') && !overdue ? '<button class="calb" style="--c:'+acc+';display:block;margin:7px 0 0 auto;white-space:nowrap" onclick="addCal()">📅 '+T('remindMe','Remind me')+'</button>' : '')
       + '</div></div>';
   }
   /* ── v5: handover countdown ── */
@@ -1940,8 +1949,8 @@ function render(){
   if(K.plan.length){
     var coll = K.spays.reduce(function(s,r){ return s+num(r[2]); },0);
     H += secOpen('s-stages', T('stagesNav','Stages'), '🧱', T('stagePaymentPlan','Stage Payment Plan'), 'var(--violet)', 'var(--pink)', K.plan.length+' '+T('stages','stages'))
-      + (P.o && P.o.sb ? stageBar(K) : '')
-      + (P.o && P.o.cal && dueList().length>1 ? '<button class="calb calall noprint" onclick="addCal()">📅 '+T('addAllCal','Add all payment dates to my calendar')+'</button>' : '')
+      + (feat('sb') ? stageBar(K) : '')
+      + (feat('cal') && dueList().length>1 ? '<button class="calb calall noprint" onclick="addCal()">📅 '+T('addAllCal','Add all payment dates to my calendar')+'</button>' : '')
       + '<div class="tl">';
     K.plan.forEach(function(st, si){
       var sid = st[0], nm = st[1], amt = num(st[2]), due = st[3];
@@ -1957,7 +1966,7 @@ function render(){
         + '<div style="text-align:right;flex-shrink:0"><div class="amt" style="font-size:15px;color:'+col+'">'+fmt(paid)+'</div>'
         + '<div class="t2" style="margin-top:1px">'+T('ofW','of')+' '+fmt(amt)+'</div></div></div>'
         + '<div class="bar"><i data-w="'+pct+'" style="background:linear-gradient(90deg,'+col+',color-mix(in srgb,'+col+' 55%,#fff))"></i></div>'
-        + (P.o && P.o.cal && !done && dueD && !late ? '<button class="calb noprint" style="--c:'+col+'" onclick="addCal('+si+')">📅 '+T('addCal','Add to calendar')+'</button>' : '')
+        + (feat('cal') && !done && dueD && !late ? '<button class="calb noprint" style="--c:'+col+'" onclick="addCal('+si+')">📅 '+T('addCal','Add to calendar')+'</button>' : '')
         + '</div></div>';
     });
     var left = Math.max(K.agreed-coll,0);
@@ -2006,7 +2015,7 @@ function render(){
     H += secOpen('s-ledger', T('paymentsNav','Payments'), '🤝', T('paymentLedger','Payment Ledger'), 'var(--mint)', 'var(--teal)', allPays.length+' '+T('entries','entries'))
       + '<div class="lsearch noprint"><label><input id="ledgerSearch" type="search" placeholder="'+esc(T('searchLedger','Search payments…'))+'" oninput="filterLedger(this.value)"></label>'
       + '<button class="btn gh" onclick="exportLedger()">⬇ '+T('exportLedger','Export')+'</button>'
-      + (P.o && P.o.st ? '<button class="btn gh" onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '') + '</div>'
+      + (feat('st') ? '<button class="btn gh" onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '') + '</div>'
       + '<div class="card in" style="padding:4px 6px 10px"><table class="tbl"><thead><tr>'
       + '<th>'+T('details','Details')+'</th><th class="r">'+T('amount','Amount')+'</th></tr></thead><tbody id="ledgerBody">';
     var run = 0;
@@ -2208,7 +2217,7 @@ function render(){
     + '<button class="hl" onclick="setLang(\''+(LANG==='ta'?'en':'ta')+'\')">'+(LANG==='ta'?'🇬🇧 English':'தமிழ்')+'</button>'
     + '<button id="themebtn" onclick="cycleTheme()">'+(THEME==='dark'?'🌙':THEME==='light'?'☀️':'🌗')+' '+thName+'</button>'
     + '<button id="printbtn" onclick="doPrint()">🖨 '+T('printSave','Print / Save PDF')+'</button>'
-    + (P.o && P.o.st ? '<button onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '')
+    + (feat('st') ? '<button onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '')
     + '<button onclick="location.reload()">🔄 '+T('reload','Reload')+'</button>'
     + '<button id="a2hs" onclick="doInstall()" style="display:none">⬇ '+T('addHome','Add to Home Screen')+'</button>'
     + '</div>';
