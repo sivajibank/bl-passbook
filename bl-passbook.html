@@ -414,6 +414,22 @@ button{font-family:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .kpi,.card{opacity:1!important;transform:none!important;filter:none!important}}
 
+/* before / after */
+.bacard{padding:10px}
+.bas{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--sunk);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.baimg{position:absolute;inset:0;display:grid;place-items:center}
+.baimg img{width:100%;height:100%;object-fit:cover;display:block}
+.baa{clip-path:inset(0 0 0 var(--x))}
+.bas.hint .baa{transition:clip-path .7s var(--ease)}.bas.hint .bak{transition:left .7s var(--ease)}
+.bak{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.45);pointer-events:none;z-index:2}
+.bak::after{content:'\21C6';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  font-size:19px;font-weight:900;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--pink));box-shadow:0 8px 20px rgba(0,0,0,.35);border:2px solid #fff}
+.bas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.balab{position:absolute;top:10px;z-index:2;font-size:11px;font-weight:800;color:#fff;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.balab.l{left:10px}.balab.r{right:10px}
+.bacap{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;font-weight:700;color:var(--text3)}
+.bacap span:last-child{text-align:right}
+
 @media print{.gal{grid-template-columns:repeat(4,1fr)}.galspin{display:none}}
 .foot{margin-top:30px;text-align:center;font-size:11px;color:var(--text4);line-height:1.8;font-weight:600;
   border-top:1px solid var(--b1);padding-top:18px}
@@ -554,6 +570,83 @@ button{font-family:inherit}
   .foot{background:#fff!important;border-radius:0!important;border:0!important;border-top:1.2pt solid #c3ccd6!important}
   .stitle .si{display:none!important}
 }
+/* ══ v5 upgrades ══ */
+#lbx.pbsheet{justify-content:flex-end;align-items:center;background:rgba(5,7,16,.6)}
+.pbx{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg2);color:var(--text);border-radius:24px 24px 0 0;padding:16px 18px 22px;box-shadow:0 -20px 60px rgba(0,0,0,.45);animation:zoomIn .3s var(--ease) both}
+@media (min-width:600px){ #lbx.pbsheet{justify-content:center} .pbx{border-radius:24px} }
+.pbx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pbx-h b{font-size:16px;font-weight:800}
+.pbx .lbb{width:36px;height:36px;font-size:15px;color:var(--text);background:var(--sunk);border:1px solid var(--line2)}
+.sbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin:8px 0 6px;padding:13px 14px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;
+  font:800 14px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--a,var(--indigo)),color-mix(in srgb,var(--a,var(--indigo)) 70%,var(--cyan)));box-shadow:0 12px 24px -12px var(--a,var(--indigo))}
+.sbtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.fl{display:block;font-size:11.5px;font-weight:800;color:var(--text3);margin-bottom:10px}
+.fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--sunk);color:var(--text);font:600 14px inherit;font-family:inherit}
+.calb{margin-top:9px;border:1px dashed color-mix(in srgb,var(--c,var(--indigo)) 55%,transparent);background:transparent;color:var(--c,var(--indigo));font:800 11.5px inherit;font-family:inherit;padding:6px 10px;border-radius:999px;cursor:pointer}
+.calall{display:inline-flex;margin:0 0 10px}
+.eb2{font-size:10.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--a,var(--indigo))}
+/* payment journey */
+.sbar{margin-bottom:12px}
+.sbt{display:flex;gap:4px;height:16px}
+.sg{position:relative;border-radius:6px;background:var(--sunk);overflow:hidden;min-width:10px}
+.sg i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit}
+.sg.d i{background:linear-gradient(90deg,var(--mint),var(--teal))}
+.sg.p i{background:linear-gradient(90deg,var(--amber),#FCD34D)}
+.sg.o{background:color-mix(in srgb,var(--coral) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--coral)}.sg.o i{background:var(--coral)}
+.sbl{display:flex;gap:4px;margin-top:5px}.sbl span{min-width:10px;font-size:10px;font-weight:700;color:var(--text3);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
+.sleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;font-size:11px;font-weight:700;color:var(--text3)}
+.sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--sunk)}
+.sleg i.d{background:var(--mint)}.sleg i.p{background:var(--amber)}.sleg i.o{background:var(--coral)}.sleg i.u{background:var(--line2)}
+/* handover countdown */
+.hcd{--a:var(--mint);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:var(--r);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,var(--glass)),var(--glass));border:1px solid color-mix(in srgb,var(--a) 30%,transparent);box-shadow:var(--shadow)}
+.hcd-r{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;align-content:center;text-align:center;
+  background:conic-gradient(var(--a) 0 70%,color-mix(in srgb,var(--a) 20%,transparent) 0);padding:6px}
+.hcd-r b,.hcd-r small{background:var(--bg2);display:block;width:100%}
+.hcd-r b{font-size:20px;font-weight:900;border-radius:60px 60px 0 0;padding-top:8px;line-height:1}
+.hcd-r small{font-size:9px;font-weight:800;color:var(--text3);border-radius:0 0 60px 60px;padding-bottom:9px;line-height:1.2}
+.hcd.done{grid-template-columns:auto 1fr}.hcd-i{font-size:34px}
+.hcd-w{margin-top:6px}.hcd-w summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--a)}
+.hcd-w ul{margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--text2);line-height:1.6}.hcd-w li span{color:var(--text4);font-size:11px}
+/* materials used */
+.mbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mbc{padding:13px}.mbc small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber)}
+.mbc b{display:block;font-size:17px;font-weight:900;margin:4px 0 6px;letter-spacing:-.3px}
+.mbt{margin-top:9px;border:0;border-radius:10px;padding:7px 10px;font:800 11.5px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--amber),var(--orange));cursor:pointer}
+/* selection sheet */
+.selc{margin-bottom:12px}
+.selg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin:12px 0 8px}
+.selo{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0 0 8px;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;
+  background:var(--sunk);border:2px solid transparent;color:var(--text);font-family:inherit;transition:transform .15s,border-color .15s}
+.selo:active{transform:scale(.97)}
+.selo.on{border-color:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+.sw{position:relative;display:block;height:78px;background-size:cover;background-position:center}
+.sw.ph{display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--pink) 20%,transparent),color-mix(in srgb,var(--violet) 20%,transparent))}
+.sw.sm{width:64px;height:48px;border-radius:10px;flex:none}
+.zoom{position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:rgba(0,0,0,.55);cursor:zoom-in}
+.tick{position:absolute;z-index:2;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#fff;font-weight:900;font-size:13px}
+.sn{display:block;padding:7px 8px 0;font-size:12.5px;font-weight:800;line-height:1.3}
+.sp{display:block;padding:2px 8px 0;font-size:11.5px;font-weight:800;color:var(--mint)}.sp.up{color:var(--amber)}
+.selx{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;margin:4px 0 2px;font-size:12.5px;font-weight:700;
+  background:color-mix(in srgb,var(--amber) 12%,transparent);color:var(--text2)}.selx b{color:var(--amber);font-size:14px}
+.selsent{margin-top:8px;font-size:12px;font-weight:800;color:var(--sky)}
+.selok{display:flex;gap:12px;align-items:center;margin-top:10px}
+/* snags */
+.snr{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.snr:last-child{border-bottom:0}
+.okb{margin-top:7px;border:0;border-radius:10px;padding:8px 12px;font:800 12px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--mint),var(--teal));cursor:pointer}
+.okb.gh{color:var(--text2);background:var(--sunk);border:1px solid var(--line2)}
+/* handover checklist */
+.hck{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px;margin-top:12px}
+.hck div{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:700;color:var(--text3)}
+.hck i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px;border:1.5px solid var(--line2)}
+.hck div.on{color:var(--text)}.hck div.on i{border:0;color:#fff;background:linear-gradient(135deg,var(--lime),var(--mint))}
+.bankc{background:linear-gradient(135deg,color-mix(in srgb,var(--cyan) 12%,var(--glass)),var(--glass));border-color:color-mix(in srgb,var(--cyan) 30%,transparent)}
+.bankc .eb2{--a:var(--cyan)}
+.help2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.help2 button{display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;border:0;cursor:pointer;color:#fff;font:800 13.5px inherit;font-family:inherit;
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -14px var(--c1)}
+.help2 em{font-style:normal;font-size:18px}
+@media print{ .calb,.okb,.mbt,.zoom,.sbtn,.help2{display:none!important} .selo:not(.on){opacity:.5} }
 </style>
 </head>
 <body>
@@ -737,6 +830,11 @@ var STR = {
     themeAuto:'தானியங்கி',
     themeLight:'வெளிச்சம்',
     themeDark:'இருள்',
+    baNav:'முன்னேற்றம்',
+    beforeAfter:'முன் / பின்',
+    beforeW:'முன்',
+    nowW:'இப்போது',
+    baDrag:'இழுத்து ஒப்பிடவும்',
     exportLedger:'ஏற்றுமதி'
   }
 };
@@ -1302,6 +1400,371 @@ function calc(){
   };
 }
 
+/* ══ v5 upgrades: calendar · statement · bank letter · stage bar · handover countdown ·
+      materials used · choices · snags · handover checklist · customer actions ══════════ */
+Object.assign(STR.ta, {
+  addCal:'காலண்டரில் சேர்', remindMe:'நினைவூட்டு', addAllCal:'அனைத்து தவணைகளையும் காலண்டரில் சேர்', googleCal:'Google காலண்டர்', phoneCal:'போன் காலண்டர் (.ics)',
+  calTitle:'கட்டணம் செலுத்த வேண்டிய நாள்', remindDayBefore:'ஒரு நாள் முன்பு நினைவூட்டும்',
+  statement:'கணக்கு அறிக்கை', statementTitle:'கணக்கு அறிக்கை', particulars:'விவரம்', debit:'பற்று', credit:'வரவு',
+  contractAgreed:'ஒப்பந்த மதிப்பு (ஒப்புக்கொண்டது)', changeW:'மாற்றம்', refundW:'திருப்பி அளித்தது', closingBal:'இறுதி நிலுவை',
+  payJourney:'கட்டணப் பயணம்', paidW2:'செலுத்தியது', partW:'பகுதி', upcomingW:'வரவிருக்கிறது', overdueW:'தாமதம்',
+  handoverIn:'ஒப்படைப்பு', expectedHandover:'எதிர்பார்க்கும் ஒப்படைப்பு தேதி', handedOver:'ஒப்படைக்கப்பட்டது', daysToGo:'நாட்கள் உள்ளன',
+  revisedFrom:'திருத்தப்பட்டது', aheadOf:'இலக்கை விட முன்னதாக', whyDelay:'தாமதத்திற்கான காரணங்கள்', onTarget:'இலக்கு தேதியில்',
+  materialsUsed:'பயன்படுத்திய பொருட்கள்', brandW:'பிராண்ட்', gradeW:'தரம்', testReport:'சோதனை அறிக்கை',
+  choices:'உங்கள் தேர்வுகள்', choicesNav:'தேர்வுகள்', chooseBefore:'இதற்கு முன் தேர்வு செய்யவும்', included:'சேர்க்கப்பட்டது',
+  extraCost:'கூடுதல் செலவு', confirmChoice:'என் தேர்வை உறுதி செய்', pickOne:'ஒன்றைத் தேர்ந்தெடுக்கவும்', sentWaiting:'அனுப்பப்பட்டது — உறுதிப்படுத்தலுக்காக காத்திருக்கிறது',
+  approvedW:'அங்கீகரிக்கப்பட்டது', daysLeft:'நாட்கள் உள்ளன', tapPhoto:'பெரிதாகப் பார்க்க படத்தைத் தொடவும்', needDecision:'உங்கள் முடிவு தேவை',
+  snagList:'குறைபாடுகள் பட்டியல்', snagNav:'குறைகள்', fixBy:'சரிசெய்யும் தேதி', fixedOk:'சரிசெய்யப்பட்டது — சரி', fixedWait:'சரிசெய்யப்பட்டது — உங்கள் சரிபார்ப்பு தேவை',
+  openW:'திறந்துள்ளது', verifiedW:'சரிபார்க்கப்பட்டது',
+  handoverChecklist:'ஒப்படைப்பு சரிபார்ப்பு பட்டியல்', handNav:'ஒப்படைப்பு', doneOf:'முடிந்தது',
+  bankLetter:'வங்கிக் கடன் — நிலை சான்று கடிதம்', bankNav:'வங்கி', downloadLetter:'நிலை சான்று கடிதம் பதிவிறக்கு', letterNote:'இந்தக் கடிதத்தை ஒப்பந்ததாரரின் கையொப்பம் மற்றும் முத்திரையுடன் வங்கியில் கொடுக்கவும்.',
+  pendingChanges:'உங்கள் ஒப்புதலுக்காக காத்திருக்கும் மாற்றங்கள்', approveW:'ஒப்புக்கொள்', askQ:'கேள்வி கேள்',
+  iPaid:'நான் பணம் செலுத்தினேன்', raiseReq:'கோரிக்கை அனுப்பு', sendW:'அனுப்பு', modeW:'முறை', refW:'குறிப்பு எண்', msgW:'செய்தி',
+  noPhone:'ஒப்பந்ததாரரின் தொலைபேசி எண் இல்லை.'
+});
+var SENTK = 'blpb_sent';
+function sentGet(){ try{ return JSON.parse(localStorage.getItem(SENTK)||'{}')||{}; }catch(e){ return {}; } }
+function sentSet(k, v){ try{ var s = sentGet(); s[k] = v; localStorage.setItem(SENTK, JSON.stringify(s)); }catch(e){} }
+function isoToday(){ var t = new Date(), p = function(x){ return String(x).padStart(2,'0'); }; return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()); }
+function safeColor(c){ c = String(c||''); return /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : ''; }
+function safeImg(u){ u = String(u||''); return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : ''; }
+function coWa(){ var n = String((P.co||{}).p||'').replace(/[^\d]/g,''); if(n.length===10) n = '91'+n; return n; }
+
+/* base32 (A–Z, 2–7) — survives WhatsApp's *bold* / _italic_ formatting; read by 📥 Customer Requests */
+function b32(str){
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', bytes = new TextEncoder().encode(str), bits = 0, val = 0, out = '';
+  for(var i=0;i<bytes.length;i++){ val = (val<<8) | bytes[i]; bits += 8; while(bits>=5){ out += A[(val>>>(bits-5)) & 31]; bits -= 5; } val &= 255; }
+  if(bits>0) out += A[(val<<(5-bits)) & 31];
+  return out;
+}
+function sendCode(kind, data, human){
+  var n = coWa(); if(!n){ alert(T('noPhone','The contractor’s phone number is not on this passbook.')); return false; }
+  var c = P.c||{};
+  var msg = human + '\n\n— ' + (c.n||'') + (c.pr?' · '+c.pr:'') + '\nRef: #BL1.' + kind + '.' + num(P.ci) + '.' + b32(JSON.stringify(data));
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg), '_blank');
+  return true;
+}
+function sheet(title, body){
+  var lb = lbOpen('<div class="pbx" role="document"><div class="pbx-h"><b>'+title+'</b><button class="lbb" data-x aria-label="'+esc(T('close','Close'))+'">✕</button></div><div class="pbx-b">'+body+'</div></div>');
+  lb.classList.add('pbsheet');
+  lb.addEventListener('click', function(e){ if(e.target.closest('[data-x]') || e.target===lb) lbShut(); });
+  document.addEventListener('keydown', lbKeys);
+  return lb;
+}
+
+/* ── 1 · payment calendar ─────────────────────────────────────────── */
+function dueList(){
+  var K = calc(), out = [];
+  K.plan.forEach(function(st, si){
+    var paid = K.spays.filter(function(p){ return p[0]===st[0]; }).reduce(function(s,p){ return s+num(p[2]); },0), bal = num(st[2]) - paid;
+    if(bal>0 && hasD(st[3]) && parseD(st[3]) >= todayD()) out.push({si:si, name:st[1], amount:bal, due:st[3]});
+  });
+  return out;
+}
+function icsEsc(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function ymd(iso){ return String(iso).slice(0,10).replace(/-/g,''); }
+function nextDay(iso){ var d = parseD(iso); d.setDate(d.getDate()+1); return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); }
+function calText(x){ var c = P.c||{}, co = P.co||{}; return {
+  t: T('calTitle','Payment due')+': '+fmt(x.amount)+' — '+x.name+(c.pr?' ('+c.pr+')':''),
+  d: (co.n?co.n+'\n':'')+x.name+' · '+fmt(x.amount)+(co.u?'\nUPI: '+co.u:'')+(co.p?'\n📞 '+co.p:'') }; }
+function icsFor(list){
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  var L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BuildLedger//Passbook//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  list.forEach(function(x){
+    var tx = calText(x);
+    L.push('BEGIN:VEVENT','UID:bl-'+num(P.ci)+'-'+x.si+'-'+ymd(x.due)+'@buildledger','DTSTAMP:'+stamp,
+      'DTSTART;VALUE=DATE:'+ymd(x.due),'DTEND;VALUE=DATE:'+nextDay(x.due),'SUMMARY:'+icsEsc(tx.t),'DESCRIPTION:'+icsEsc(tx.d),
+      'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15H','DESCRIPTION:'+icsEsc(tx.t),'END:VALARM','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
+function saveFile(name, text, mime){
+  var url = URL.createObjectURL(new Blob([text], {type:mime}));
+  var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 1500);
+}
+window.addCal = function(si){
+  var list = dueList().filter(function(x){ return si==null || x.si===si; });
+  if(!list.length) return;
+  var one = list.length===1 ? list[0] : null, gl = '';
+  if(one){
+    var tx = calText(one);
+    gl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx.t)+'&dates='+ymd(one.due)+'/'+nextDay(one.due)+'&details='+encodeURIComponent(tx.d);
+  }
+  sheet('📅 '+T('addCal','Add to calendar'),
+    '<div class="t2" style="margin:0 0 12px">'+list.map(function(x){ return '<div class="row" style="padding:6px 0"><span><b style="color:var(--text)">'+esc(x.name)+'</b> · '+fmtD(x.due)+'</span><b class="amt">'+fmt(x.amount)+'</b></div>'; }).join('')+'</div>'
+    + (gl ? '<a class="sbtn" style="--a:#4285F4" href="'+gl+'" target="_blank" rel="noopener">📆 '+T('googleCal','Google Calendar')+'</a>' : '')
+    + '<button class="sbtn" style="--a:var(--indigo)" onclick="dlIcs('+(si==null?'null':si)+')">📱 '+T('phoneCal','Phone calendar (.ics)')+'</button>'
+    + '<div class="t2" style="text-align:center;margin-top:8px">🔔 '+T('remindDayBefore','Reminds you the day before at 9 AM')+'</div>');
+};
+window.dlIcs = function(si){
+  var list = dueList().filter(function(x){ return si==null || x.si===si; });
+  saveFile('payment-dates'+(si==null?'':'-'+(si+1))+'.ics', icsFor(list), 'text/calendar');
+};
+
+/* ── 2 · statement of account ─────────────────────────────────────── */
+function printDoc(title, inner, size){
+  var w = window.open('', '_blank', 'width=860,height=940');
+  if(!w){ alert(T('popupBlocked','Please allow pop-ups to print the receipt.')); return; }
+  var co = P.co||{};
+  w.document.write('<!DOCTYPE html><html lang="'+(LANG==='ta'?'ta':'en')+'"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'
+    + '@page{size:'+(size||'A4 portrait')+';margin:14mm}'
+    + 'body{font-family:"Segoe UI","Noto Sans Tamil","Latha",Arial,sans-serif;margin:0;color:#14202c;font-size:12px}'
+    + '.hd{display:flex;justify-content:space-between;gap:14px;border-bottom:2.5px solid #312E81;padding-bottom:10px;margin-bottom:14px}'
+    + '.co{font-size:19px;font-weight:800;color:#312E81}.sub{font-size:10.5px;color:#556;margin-top:2px;line-height:1.5}'
+    + '.ttl{text-align:right}.ttl b{display:block;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#DB2777}.ttl span{font-size:10.5px;color:#667}'
+    + '.meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.meta div{flex:1;min-width:150px;border:1px solid #e3e6ef;border-radius:8px;padding:8px 10px}'
+    + '.meta small{display:block;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#778}.meta b{font-size:13px}'
+    + 'table{width:100%;border-collapse:collapse;margin-top:6px}th{text-align:left;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#312E81;padding:7px 6px}'
+    + 'td{padding:6px;border-bottom:1px solid #e8eaf2;vertical-align:top}tr:nth-child(even) td{background:#f7f7fc}.r{text-align:right;white-space:nowrap}'
+    + '.tot td{font-weight:800;border-top:2px solid #312E81;background:#eef0ff!important}'
+    + '.note{margin-top:16px;font-size:9.5px;color:#889;text-align:center;line-height:1.5}.sig{margin-top:34px;display:flex;justify-content:space-between;font-size:10.5px;color:#556}'
+    + '.sig div{border-top:1px solid #99a;padding-top:5px;width:40%;text-align:center}p{line-height:1.75}'
+    + '</style></head><body>'
+    + '<div class="hd"><div><div class="co">'+esc(co.n||'')+'</div><div class="sub">'+[co.a, co.p, co.e].filter(Boolean).map(esc).join(' · ')+(co.g?'<br>GSTIN '+esc(co.g):'')+'</div></div>'
+    + '<div class="ttl"><b>'+esc(title)+'</b><span>'+fmtD(isoToday())+'</span></div></div>'
+    + inner + '</body></html>');
+  w.document.close();
+  w.onload = function(){ w.focus(); w.print(); };
+}
+window.printStatement = function(){
+  var K = calc(), c = P.c||{}, rows = [];
+  var base = K.agreed>0 ? K.agreed : K.budget;
+  var first = (K.plan.map(function(s){ return s[3]; }).filter(hasD).sort()[0]) || c.sd || P.d;
+  if(base>0) rows.push({d:c.sd||first, p:T('contractAgreed','Contract value (agreed)'), dr:base, cr:0});
+  (P.vo||[]).forEach(function(v){ var a = num(v[3]); rows.push({d:v[1], p:T('changeW','Change')+' '+v[0]+' — '+v[2], dr:a>0?a:0, cr:a<0?-a:0}); });
+  (window._ledger||[]).forEach(function(x){
+    var ref = String(x.t).toLowerCase()==='refund';
+    rows.push({d:x.d, p:(ref?T('refundW','Refund'):(x.src||x.t))+(x.m?' · '+x.m:'')+(x.ref?' · '+x.ref:''), dr:ref?x.a:0, cr:ref?0:x.a});
+  });
+  rows.sort(function(a,b){ return String(a.d||'').localeCompare(String(b.d||'')); });
+  var bal = 0, tdr = 0, tcr = 0;
+  var trs = rows.map(function(r){ bal += r.dr - r.cr; tdr += r.dr; tcr += r.cr;
+    return '<tr><td>'+fmtD(r.d)+'</td><td>'+esc(r.p)+'</td><td class="r">'+(r.dr?fmt(r.dr):'')+'</td><td class="r">'+(r.cr?fmt(r.cr):'')+'</td><td class="r"><b>'+fmt(Math.abs(bal))+(bal<0?' Cr':'')+'</b></td></tr>'; }).join('');
+  var nd = K.nextDue;
+  printDoc(T('statementTitle','Statement of Account'),
+    '<div class="meta"><div><small>'+T('customer','Customer')+'</small><b>'+esc(c.n||'')+'</b>'+(c.pr?'<br>'+esc(c.pr):'')+(c.ad?'<br><span style="font-size:10.5px;color:#667">'+esc(c.ad)+'</span>':'')+'</div>'
+    + '<div><small>'+T('contractValue','Contract Value')+'</small><b>'+fmt(K.contract)+'</b></div><div><small>'+T('totalReceived','Total Received')+'</small><b>'+fmt(K.net)+'</b></div>'
+    + '<div><small>'+T('balanceToPay','Balance to Pay')+'</small><b style="color:#BE123C">'+fmt(K.balance)+'</b>'+(nd?'<br><span style="font-size:10.5px">'+T('nextPaymentDue','Next Payment Due')+': '+esc(nd.name)+' · '+fmtD(nd.due)+'</span>':'')+'</div></div>'
+    + '<table><thead><tr><th>'+T('date','Date')+'</th><th>'+T('particulars','Particulars')+'</th><th class="r">'+T('debit','Debit')+'</th><th class="r">'+T('credit','Credit')+'</th><th class="r">'+T('balance','Balance')+'</th></tr></thead><tbody>'
+    + trs + '<tr class="tot"><td></td><td>'+T('closingBal','Closing balance')+'</td><td class="r">'+fmt(tdr)+'</td><td class="r">'+fmt(tcr)+'</td><td class="r">'+fmt(Math.abs(bal))+(bal<0?' Cr':'')+'</td></tr></tbody></table>'
+    + (K.retHeld>0?'<p style="font-size:11px">🔒 '+T('retention','Retention Held')+': <b>'+fmt(K.retHeld)+'</b></p>':'')
+    + '<div class="note">Computer-generated statement from the project passbook'+(hasD(P.d)?' (figures as of '+fmtD(P.d)+')':'')+'. Please report any difference to '+esc((P.co||{}).n||'the contractor')+(P.co&&P.co.p?' on '+esc(P.co.p):'')+'.</div>');
+};
+
+/* ── 3 · bank loan stage letter ───────────────────────────────────── */
+function bankCard(K){
+  if(!P.bk) return '';
+  var b = P.bk;
+  return '<section class="sec noprint" id="s-bank" data-nav="'+esc(T('bankNav','Bank'))+'"><div class="card in bankc">'
+    + '<div class="row"><div style="min-width:0"><div class="eb2">🏦 '+T('bankLetter','Home loan — stage letter')+'</div>'
+    + '<div class="t1" style="margin-top:4px">'+esc(b.b)+(b.br?' · '+esc(b.br):'')+'</div>'
+    + '<div class="t2">'+K.ph.filter(function(r){ return r[2]==='Completed'||num(r[3])>=100; }).length+' / '+K.ph.length+' '+T('phasesDone','phases done')+' · '+K.prog+'% '+T('overall','overall')+'</div></div></div>'
+    + '<button class="sbtn" style="--a:var(--cyan);margin-top:12px" onclick="printBankLetter()">⬇ '+T('downloadLetter','Download stage completion letter')+'</button>'
+    + '<div class="t2" style="text-align:center">'+T('letterNote','Get this letter signed and sealed by your contractor before giving it to the bank.')+'</div></div></section>';
+}
+window.printBankLetter = function(){
+  var K = calc(), c = P.c||{}, co = P.co||{}, b = P.bk||{};
+  var done = K.ph.filter(function(r){ return r[2]==='Completed' || num(r[3])>=100; });
+  printDoc('Stage Completion Letter',
+    '<p>To<br>The Branch Manager<br><b>'+esc(b.b||'')+'</b>'+(b.br?'<br>'+esc(b.br)+' branch':'')+'</p>'
+    + '<p><b>Sub: Stage completion certificate'+(b.a?' — Loan A/c '+esc(b.a):'')+'</b></p>'
+    + '<p>This is to certify that we are constructing <b>'+esc(c.pr||'the residential building')+'</b>'+(c.ad?' at <b>'+esc(c.ad)+'</b>':'')
+    + ' for <b>'+esc(b.n||c.n||'')+'</b>. As on <b>'+fmtD(isoToday())+'</b>, the following stages of work are complete:</p>'
+    + '<table><thead><tr><th>#</th><th>Stage of work</th><th>Completed on</th></tr></thead><tbody>'
+    + (done.length ? done.map(function(r, i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+fmtD(r[5])+'</td></tr>'; }).join('') : '<tr><td colspan="3">No stage completed yet.</td></tr>')
+    + '</tbody></table>'
+    + '<div class="meta" style="margin-top:12px"><div><small>Overall progress</small><b>'+K.prog+'%</b></div><div><small>Contract value</small><b>'+fmt(K.contract)+'</b></div>'
+    + '<div><small>Received from the borrower</small><b>'+fmt(K.net)+'</b></div>'+(b.s?'<div><small>Loan sanctioned</small><b>'+fmt(b.s)+'</b></div>':'')+'</div>'
+    + '<p>We request you to release the next instalment of the loan as per your norms.</p>'
+    + '<div class="sig"><div>Date &amp; place</div><div>For '+esc(co.n||'')+'<br><br>Authorised signatory (seal)</div></div>'
+    + '<div class="note">Prepared from the project passbook'+(hasD(P.d)?' (figures as of '+fmtD(P.d)+')':'')+'. To verify, call '+esc(co.p||'the contractor')+'.</div>');
+};
+
+/* ── 4 · payment journey bar ──────────────────────────────────────── */
+function stageBar(K){
+  var tot = K.plan.reduce(function(s,r){ return s+num(r[2]); },0); if(!(tot>0)) return '';
+  var segs = K.plan.map(function(st){
+    var amt = num(st[2]), paid = K.spays.filter(function(p){ return p[0]===st[0]; }).reduce(function(s,p){ return s+num(p[2]); },0);
+    var pct = amt>0 ? Math.min(100, Math.round(paid/amt*100)) : 0, dd = parseD(st[3]);
+    var state = pct>=100 ? 'd' : (dd && dd < todayD()) ? 'o' : pct>0 ? 'p' : 'u';
+    return {n:st[1], w:Math.max(amt/tot*100, 4), pct:pct, s:state, amt:amt};
+  });
+  return '<div class="card in sbar"><div class="row" style="margin-bottom:9px"><b class="t1" style="font-size:13px">📊 '+T('payJourney','Payment journey')+'</b><span class="t2" style="margin:0">'+K.payPct+'%</span></div>'
+    + '<div class="sbt">'+segs.map(function(s){ return '<div class="sg '+s.s+'" style="flex:'+s.w.toFixed(2)+'" title="'+esc(s.n+' · '+fmt(s.amt))+'"><i style="width:'+s.pct+'%"></i></div>'; }).join('')+'</div>'
+    + '<div class="sbl">'+segs.map(function(s){ return '<span style="flex:'+s.w.toFixed(2)+'">'+esc(s.n)+'</span>'; }).join('')+'</div>'
+    + '<div class="sleg"><span><i class="d"></i>'+T('paidW2','Paid')+'</span><span><i class="p"></i>'+T('partW','Part paid')+'</span><span><i class="o"></i>'+T('overdueW','Overdue')+'</span><span><i class="u"></i>'+T('upcomingW','Upcoming')+'</span></div></div>';
+}
+
+/* ── 5 · handover countdown ───────────────────────────────────────── */
+function hcdCard(){
+  var hd = P.hd; if(!hd) return '';
+  if(hasD(hd.h)) return '<div class="hcd done noprint"><div class="hcd-i">🎉</div><div><div class="eb2">'+T('handedOver','Handed over')+'</div><div class="t1">'+fmtD(hd.h)+'</div></div></div>';
+  var tgt = parseD(hd.t), exp = parseD(hd.e) || tgt; if(!exp) return '';
+  var left = daysBetween(exp, todayD()), slip = (tgt && hasD(hd.e)) ? daysBetween(exp, tgt) : 0;
+  var col = slip>0 ? 'var(--amber)' : 'var(--mint)';
+  var why = (hd.dl||[]).map(function(d){ return '<li><b>'+esc(d[2])+'</b> — '+num(d[1])+' '+T('daysWord','days')+(d[3]?' · '+esc(d[3]):'')+' <span>'+fmtD(d[0])+'</span></li>'; }).join('');
+  return '<div class="hcd noprint" style="--a:'+col+'"><div class="hcd-r"><b>'+Math.max(left,0)+'</b><small>'+T('daysToGo','days to go')+'</small></div>'
+    + '<div style="min-width:0"><div class="eb2">🏁 '+T('expectedHandover','Expected handover')+'</div><div class="t1" style="font-size:16px">'+fmtD(hasD(hd.e)?hd.e:hd.t)+'</div>'
+    + '<div class="t2">'+(slip>0 ? '⏳ '+T('revisedFrom','Revised from')+' '+fmtD(hd.t)+' (+'+slip+' '+T('daysWord','days')+')'
+       : slip<0 ? '✨ '+(-slip)+' '+T('daysWord','days')+' '+T('aheadOf','ahead of target') : '✓ '+T('onTarget','On target'))+'</div>'
+    + (why ? '<details class="hcd-w"><summary>'+T('whyDelay','Why the dates moved')+'</summary><ul>'+why+'</ul></details>' : '')
+    + '</div></div>';
+}
+
+/* ── 8 · materials used ───────────────────────────────────────────── */
+function mbSection(){
+  if(!(P.mb||[]).length) return '';
+  var H = secOpen('s-mb', T('materials','Materials'), '🧱', T('materialsUsed','Materials Used'), 'var(--amber)', 'var(--lime)', P.mb.length) + '<div class="mbg">';
+  P.mb.forEach(function(m){
+    var di = num(m[4]), d = (di>=0 && P.dc) ? P.dc[di] : null, can = !!(d && d[5] && LIVE);
+    H += '<div class="card in mbc"><small>'+esc(m[0])+'</small><b>'+esc(m[1]||'—')+'</b>'+(m[2]?'<span class="tag">'+esc(m[2])+'</span>':'')
+      + (m[3]?'<div class="t2">'+esc(m[3])+'</div>':'')
+      + (can?'<button class="mbt noprint" onclick="viewDoc('+di+')">📄 '+T('testReport','Test report')+'</button>':(d?'<div class="t2">📄 '+esc(d[0])+'</div>':''))+'</div>';
+  });
+  return H + '</div></section>';
+}
+
+/* ── 9 · selection sheet ──────────────────────────────────────────── */
+var _selPick = {};
+function selSection(){
+  var se = P.se||[]; if(!se.length) return '';
+  var sent = sentGet(), open = se.filter(function(x){ return x[4]!=='A'; });
+  var H = secOpen('s-sel', T('choicesNav','Choices'), '🎨', T('choices','Your choices'), 'var(--pink)', 'var(--violet)', open.length ? open.length+' '+T('needDecision','need your decision') : '✓');
+  se.forEach(function(x){
+    var id = x[0], done = x[4]==='A', opts = x[6]||[], dd = parseD(x[3]), left = dd ? daysBetween(dd, todayD()) : null;
+    var sk = 'sel:'+id, s = sent[sk];
+    var pill = done ? '<span class="pill" style="--c:var(--mint)">✓ '+T('approvedW','Approved')+'</span>'
+      : (left!=null && left<0) ? '<span class="pill" style="--c:var(--coral)">⚠ '+T('overdueW','Overdue')+'</span>'
+      : left!=null ? '<span class="pill" style="--c:var(--amber)">⏳ '+left+' '+T('daysLeft','days left')+'</span>' : '';
+    H += '<div class="card in selc" id="sel-'+id+'"><div class="row"><div style="min-width:0"><div class="t1">'+esc(x[1])+'</div>'
+      + '<div class="t2">'+(x[2]?esc(x[2])+' · ':'')+(dd&&!done?T('chooseBefore','Choose before')+' '+fmtD(x[3]):'')+'</div></div>'+pill+'</div>';
+    if(done){
+      var o = opts[0] || [];
+      H += '<div class="selok">'+optFace(o, true)+'<div><b>'+esc(o[1]||'')+'</b><div class="t2">'+(num(o[2])?T('extraCost','Extra cost')+' '+(num(o[2])>0?'+':'−')+fmt(Math.abs(num(o[2]))):T('included','Included'))+'</div></div></div></div>';
+      return;
+    }
+    var cur = _selPick[id] != null ? _selPick[id] : (s ? s.o : null);
+    H += '<div class="selg">'+opts.map(function(o){
+      var on = cur===o[0];
+      return '<button class="selo'+(on?' on':'')+'" onclick="selPick('+id+','+num(o[0])+')">'+(on?'<span class="tick">✓</span>':'')+optFace(o)
+        + '<span class="sn">'+esc(o[1])+'</span><span class="sp '+(num(o[2])?'up':'')+'">'+(num(o[2])?(num(o[2])>0?'+':'−')+fmt(Math.abs(num(o[2]))):T('included','Included'))+'</span></button>';
+    }).join('')+'</div>';
+    if(opts.some(function(o){ return safeImg(o[3]); })) H += '<div class="t2" style="margin:0 0 8px">🔍 '+T('tapPhoto','Tap the small 🔍 on a photo to see it bigger')+'</div>';
+    var po = opts.filter(function(o){ return o[0]===cur; })[0];
+    if(po) H += '<div class="selx"><span>'+T('extraCost','Extra cost if chosen')+'</span><b>'+(num(po[2])?(num(po[2])>0?'+ ':'− ')+fmt(Math.abs(num(po[2]))):T('included','Included'))+'</b></div>';
+    if(s && (!_selPick[id] || _selPick[id]===s.o)) H += '<div class="selsent">📨 '+T('sentWaiting','Sent — waiting for confirmation')+' · '+fmtD(s.d)+'</div>';
+    H += '<button class="sbtn" style="--a:var(--mint)" '+(po?'':'disabled')+' onclick="selConfirm('+id+')">✅ '+(po?T('confirmChoice','Confirm my choice'):T('pickOne','Pick one option above'))+'</button></div>';
+  });
+  return H + '</section>';
+}
+function optFace(o, small){
+  var img = safeImg(o[3]), col = safeColor(o[4]);
+  if(img) return '<span class="sw'+(small?' sm':'')+'" style="background-image:url('+img+')">'+(small?'':'<i class="zoom" onclick="event.stopPropagation();selZoom(this)" data-u="'+img+'" data-n="'+esc(o[1])+'">🔍</i>')+'</span>';
+  if(col) return '<span class="sw'+(small?' sm':'')+'" style="background:'+col+'"></span>';
+  return '<span class="sw'+(small?' sm':'')+' ph">🎨</span>';
+}
+window.selZoom = function(el){ showLightbox(el.getAttribute('data-u'), el.getAttribute('data-n')); };
+window.selPick = function(id, oid){ _selPick[id] = oid; render(); var el = $('sel-'+id); if(el) el.scrollIntoView({block:'nearest'}); };
+window.selConfirm = function(id){
+  var x = (P.se||[]).filter(function(s){ return s[0]===id; })[0]; if(!x) return;
+  var oid = _selPick[id] != null ? _selPick[id] : (sentGet()['sel:'+id]||{}).o;
+  var o = (x[6]||[]).filter(function(y){ return y[0]===oid; })[0]; if(!o) return;
+  var price = num(o[2]);
+  var human = '🎨 My choice for *'+x[1]+'*: *'+o[1]+'*'+(price?' ('+(price>0?'+':'−')+fmt(Math.abs(price))+')':' (included)')+'\nPlease confirm.';
+  if(sendCode('sel', {s:id, o:oid, n:String(o[1]).slice(0,40), i:String(x[1]).slice(0,40)}, human)){
+    sentSet('sel:'+id, {o:oid, d:isoToday()}); delete _selPick[id]; render();
+  }
+};
+
+/* ── 10 · snag list ───────────────────────────────────────────────── */
+function snagSection(){
+  var sn = P.sn||[]; if(!sn.length) return '';
+  var sent = sentGet(), ord = {Fixed:0, Open:1, Verified:2};
+  var openN = sn.filter(function(s){ return s[3]!=='Verified'; }).length;
+  var H = secOpen('s-snag', T('snagNav','Snags'), '🔧', T('snagList','Snag list'), 'var(--coral)', 'var(--amber)', openN ? openN+' '+T('openW','open') : '✓');
+  H += '<div class="card in" style="padding:6px 14px">';
+  sn.slice().sort(function(a,b){ return (ord[a[3]]-ord[b[3]]) || String(b[4]).localeCompare(String(a[4])); }).forEach(function(s){
+    var st = s[3], k = 'snk:'+s[0], snt = sent[k];
+    var col = st==='Verified' ? 'var(--mint)' : st==='Fixed' ? 'var(--amber)' : 'var(--coral)';
+    var lab = st==='Verified' ? '✓ '+T('verifiedW','Verified') : st==='Fixed' ? T('fixedWait','Fixed — please check') : T('openW','Open');
+    H += '<div class="snr"><div style="min-width:0"><div class="t1" style="font-size:13.5px">'+esc(s[1])+'</div>'
+      + '<div class="t2">'+(s[2]?'📍 '+esc(s[2])+' · ':'')+(st==='Open'&&hasD(s[4])?T('fixBy','Fix by')+' '+fmtD(s[4]):st==='Fixed'&&hasD(s[5])?fmtD(s[5]):st==='Verified'&&hasD(s[6])?fmtD(s[6]):'')+'</div></div>'
+      + '<div style="text-align:right;flex-shrink:0"><span class="pill" style="--c:'+col+'">'+lab+'</span>'
+      + (st==='Fixed' ? (snt ? '<div class="t2">📨 '+fmtD(snt)+'</div>' : '<button class="okb noprint" onclick="snagOk('+num(s[0])+')">👍 '+T('fixedOk','Fixed — OK')+'</button>') : '')
+      + '</div></div>';
+  });
+  return H + '</div></section>';
+}
+window.snagOk = function(id){
+  var s = (P.sn||[]).filter(function(x){ return x[0]===id; })[0]; if(!s) return;
+  if(sendCode('snk', {id:id, t:String(s[1]).slice(0,50)}, '👍 I have checked and the repair is OK: *'+s[1]+'*'+(s[2]?' ('+s[2]+')':''))){ sentSet('snk:'+id, isoToday()); render(); }
+};
+
+/* ── 11 · handover checklist ──────────────────────────────────────── */
+function handSection(){
+  var ho = P.ho; if(!ho || !(ho.c||[]).length) return '';
+  var n = ho.c.filter(function(x){ return x[1]; }).length, pct = Math.round(n/ho.c.length*100);
+  var H = secOpen('s-hand', T('handNav','Handover'), '📦', T('handoverChecklist','Handover checklist'), 'var(--lime)', 'var(--mint)', n+' / '+ho.c.length);
+  H += '<div class="card in"><div class="row"><span class="t2" style="margin:0">'+(hasD(ho.d)?'🗝 '+fmtD(ho.d):pct+'% '+T('doneOf','done'))+'</span><b class="amt" style="color:var(--mint)">'+pct+'%</b></div>'
+    + '<div class="bar"><i data-w="'+pct+'" style="background:linear-gradient(90deg,var(--lime),var(--mint))"></i></div><div class="hck">'
+    + ho.c.map(function(x){ return '<div class="'+(x[1]?'on':'')+'"><i>'+(x[1]?'✓':'')+'</i>'+esc(x[0])+'</div>'; }).join('') + '</div></div>';
+  return H + '</section>';
+}
+
+/* ── customer actions (📨 turned on in the app): approve changes · I have paid · raise a request ── */
+function pendingVoSection(){
+  if(!(P.o && P.o.a) || !(P.vp||[]).length) return '';
+  var sent = sentGet();
+  var H = secOpen('s-vp', T('changesNav','Changes'), '✍️', T('pendingChanges','Changes waiting for your approval'), 'var(--amber)', 'var(--violet)', P.vp.length) + '<div class="card in">';
+  P.vp.forEach(function(v){
+    var k = 'voa:'+v[0], s = sent[k], a = num(v[4]);
+    H += '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row"><div style="min-width:0"><div class="t1" style="font-size:13.5px">'+esc(v[3])+'</div>'
+      + '<div class="t2">'+esc(v[1])+(hasD(v[2])?' · '+fmtD(v[2]):'')+(v[5]?'<br>'+esc(v[5]):'')+'</div></div>'
+      + '<span class="amt" style="color:'+(a<0?'var(--coral)':'var(--violet)')+'">'+(a<0?'−':'+')+fmt(Math.abs(a))+'</span></div>'
+      + (s ? '<div class="selsent">📨 '+fmtD(s)+'</div>'
+          : '<div style="display:flex;gap:8px;margin-top:8px" class="noprint"><button class="okb" onclick="voApprove('+num(v[0])+')">✅ '+T('approveW','Approve')+'</button>'
+            + '<button class="okb gh" onclick="voAsk('+num(v[0])+')">❓ '+T('askQ','Ask a question')+'</button></div>')
+      + '</div>';
+  });
+  return H + '</div></section>';
+}
+window.voApprove = function(id){
+  var v = (P.vp||[]).filter(function(x){ return x[0]===id; })[0]; if(!v) return;
+  if(sendCode('voa', {id:id, no:v[1], t:String(v[3]).slice(0,40)}, '✅ I approve the change *'+v[1]+' — '+v[3]+'* ('+fmt(num(v[4]))+').')){ sentSet('voa:'+id, isoToday()); render(); }
+};
+window.voAsk = function(id){
+  var v = (P.vp||[]).filter(function(x){ return x[0]===id; })[0]; if(!v) return;
+  var q = prompt(T('msgW','Your question')+' — '+v[1]); if(!q) return;
+  sendCode('voq', {id:id, no:v[1], q:String(q).slice(0,200)}, '❓ About the change *'+v[1]+' — '+v[3]+'*:\n'+q);
+};
+window.iPaidOpen = function(){
+  var K = calc();
+  sheet('💸 '+T('iPaid','I have paid'),
+    '<label class="fl">'+T('amount','Amount')+'<input id="ip-a" type="number" inputmode="decimal" value="'+(K.nextDue?Math.round(K.nextDue.amount):'')+'"></label>'
+    + '<label class="fl">'+T('date','Date')+'<input id="ip-d" type="date" value="'+isoToday()+'"></label>'
+    + '<label class="fl">'+T('modeW','Mode')+'<select id="ip-m"><option>UPI</option><option>GPay</option><option>Bank Transfer</option><option>Cheque</option><option>Cash</option></select></label>'
+    + '<label class="fl">'+T('refW','UTR / reference')+'<input id="ip-r" maxlength="40"></label>'
+    + '<button class="sbtn" style="--a:var(--mint)" onclick="iPaidSend()">📲 '+T('sendW','Send')+'</button>');
+};
+window.iPaidSend = function(){
+  var a = Number(($('ip-a')||{}).value)||0; if(!(a>0)){ alert(T('amount','Amount')+'?'); return; }
+  var d = ($('ip-d')||{}).value||isoToday(), m = ($('ip-m')||{}).value||'', r = String(($('ip-r')||{}).value||'').slice(0,40);
+  if(sendCode('pay', {a:a, d:d, m:m, r:r}, '💸 I have paid '+fmt(a)+' by '+m+' on '+fmtD(d)+(r?' (ref '+r+')':'')+'.\nPlease confirm receipt.')) lbShut();
+};
+window.reqOpen = function(){
+  sheet('📝 '+T('raiseReq','Raise a request'),
+    '<label class="fl">'+T('details','Details')+'<select id="rq-c"><option>Request</option><option>Complaint</option><option>Site visit</option><option>Change in work</option></select></label>'
+    + '<label class="fl">'+T('msgW','Message')+'<textarea id="rq-t" rows="4" maxlength="400"></textarea></label>'
+    + '<button class="sbtn" style="--a:var(--indigo)" onclick="reqSend()">📲 '+T('sendW','Send')+'</button>');
+};
+window.reqSend = function(){
+  var t = String(($('rq-t')||{}).value||'').trim(); if(!t) return;
+  var c = ($('rq-c')||{}).value||'Request';
+  if(sendCode('cmp', {c:c, t:t.slice(0,300)}, '📝 '+c+': '+t)) lbShut();
+};
+
 /* ══ RENDER (Passbook v4 · "Prism") ══════════════════════════════════════
    Same data, same sums as before — only the way it is shown has changed. */
 function initials(s){ var w = String(s||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).filter(Boolean); return ((w[0]||'B').charAt(0)+(w[1]||'').charAt(0)).toUpperCase(); }
@@ -1400,9 +1863,12 @@ function render(){
       + '<div style="min-width:0"><div class="eb">⏰ '+T('nextPaymentDue','Next Payment Due')+'</div>'
       +   '<div class="nm">'+esc(nd.name)+'</div><div class="wh">'+when+' · '+fmtD(nd.due)+'</div></div>'
       + '<div class="amt"><b class="num">'+fmt(nd.amount)+'</b>'
-      +   '<a class="btn pri" href="#payNowSec" style="--a:'+acc+'">'+T('payNow','Pay Now')+' →</a></div>'
-      + '</div>';
+      +   '<a class="btn pri" href="#payNowSec" style="--a:'+acc+'">'+T('payNow','Pay Now')+' →</a>'
+      +   (P.o && P.o.cal && !overdue ? '<button class="calb" style="--c:'+acc+';display:block;margin:7px 0 0 auto;white-space:nowrap" onclick="addCal()">📅 '+T('remindMe','Remind me')+'</button>' : '')
+      + '</div></div>';
   }
+  /* ── v5: handover countdown ── */
+  H += hcdCard();
 
   /* ── KPI cards ── */
   var doneN = K.ph.filter(function(r){ return r[2]==='Completed'; }).length;
@@ -1474,6 +1940,8 @@ function render(){
   if(K.plan.length){
     var coll = K.spays.reduce(function(s,r){ return s+num(r[2]); },0);
     H += secOpen('s-stages', T('stagesNav','Stages'), '🧱', T('stagePaymentPlan','Stage Payment Plan'), 'var(--violet)', 'var(--pink)', K.plan.length+' '+T('stages','stages'))
+      + (P.o && P.o.sb ? stageBar(K) : '')
+      + (P.o && P.o.cal && dueList().length>1 ? '<button class="calb calall noprint" onclick="addCal()">📅 '+T('addAllCal','Add all payment dates to my calendar')+'</button>' : '')
       + '<div class="tl">';
     K.plan.forEach(function(st, si){
       var sid = st[0], nm = st[1], amt = num(st[2]), due = st[3];
@@ -1488,7 +1956,9 @@ function render(){
         + '<div class="t2">'+(due?(T('dueW','Due')+' '+fmtD(due)+(late?' · <span style="color:var(--coral);font-weight:800">'+daysBetween(todayD(),dueD)+' '+T('daysLate','days overdue')+'</span>':'')):T('noDue','No due date'))+'</div></div>'
         + '<div style="text-align:right;flex-shrink:0"><div class="amt" style="font-size:15px;color:'+col+'">'+fmt(paid)+'</div>'
         + '<div class="t2" style="margin-top:1px">'+T('ofW','of')+' '+fmt(amt)+'</div></div></div>'
-        + '<div class="bar"><i data-w="'+pct+'" style="background:linear-gradient(90deg,'+col+',color-mix(in srgb,'+col+' 55%,#fff))"></i></div></div></div>';
+        + '<div class="bar"><i data-w="'+pct+'" style="background:linear-gradient(90deg,'+col+',color-mix(in srgb,'+col+' 55%,#fff))"></i></div>'
+        + (P.o && P.o.cal && !done && dueD && !late ? '<button class="calb noprint" style="--c:'+col+'" onclick="addCal('+si+')">📅 '+T('addCal','Add to calendar')+'</button>' : '')
+        + '</div></div>';
     });
     var left = Math.max(K.agreed-coll,0);
     H += '</div><div class="card in"><div class="trio">'
@@ -1509,6 +1979,10 @@ function render(){
     });
     H += '<div class="tot"><span>'+T('addedToContract','Added to contract')+'</span><span class="amt" style="color:var(--violet)">'+(K.voTotal<0?'−':'+')+fmt(Math.abs(K.voTotal))+'</span></div></div></section>';
   }
+
+  /* ── v5: changes awaiting approval · selection sheet ── */
+  H += pendingVoSection();
+  H += selSection();
 
   /* ── retention ── */
   if(K.retHeld>0 || (P.rt && num(P.rt[1])>0)){
@@ -1531,7 +2005,8 @@ function render(){
   if(allPays.length){
     H += secOpen('s-ledger', T('paymentsNav','Payments'), '🤝', T('paymentLedger','Payment Ledger'), 'var(--mint)', 'var(--teal)', allPays.length+' '+T('entries','entries'))
       + '<div class="lsearch noprint"><label><input id="ledgerSearch" type="search" placeholder="'+esc(T('searchLedger','Search payments…'))+'" oninput="filterLedger(this.value)"></label>'
-      + '<button class="btn gh" onclick="exportLedger()">⬇ '+T('exportLedger','Export')+'</button></div>'
+      + '<button class="btn gh" onclick="exportLedger()">⬇ '+T('exportLedger','Export')+'</button>'
+      + (P.o && P.o.st ? '<button class="btn gh" onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '') + '</div>'
       + '<div class="card in" style="padding:4px 6px 10px"><table class="tbl"><thead><tr>'
       + '<th>'+T('details','Details')+'</th><th class="r">'+T('amount','Amount')+'</th></tr></thead><tbody id="ledgerBody">';
     var run = 0;
@@ -1552,6 +2027,9 @@ function render(){
     H += '</tbody></table><div class="tot" style="margin:6px 6px 0"><span>'+T('totalReceived','Total Received')+'</span><span class="amt" style="color:var(--mint)">'+fmt(K.net)+'</span></div></div></section>';
   }
 
+  /* ── v5: bank loan letter ── */
+  H += bankCard(K);
+
   /* ── work progress ── */
   if(K.ph.length){
     var order = {'In Progress':0,'On Hold':1,'Not Started':2,'Completed':3,'Cancelled':4};
@@ -1571,6 +2049,10 @@ function render(){
     });
     H += '</section>';
   }
+
+  /* ── v5: snag list · handover checklist ── */
+  H += snagSection();
+  H += handSection();
 
   /* ── coming up ── */
   if(P.o && P.o.n && K.ph.length){
@@ -1607,6 +2089,20 @@ function render(){
     H += '</div></section>';
   }
 
+  /* ── before / after: the site's first photo next to its latest ── */
+  var BA = baPair();
+  if(BA){
+    var g0 = P.pg[BA[0]], g1 = P.pg[BA[1]], span = daysBetween(parseD(g1[3]), parseD(g0[3]));
+    H += secOpen('s-ba', T('baNav','Progress'), '✨', T('beforeAfter','Before / after'), 'var(--amber)', 'var(--pink)', span > 0 ? span + ' ' + T('daysWord','days') : '', 'noprint')
+      + '<div class="card in bacard"><div class="bas" id="ba-s" style="--x:50%">'
+      +   '<div class="baimg" id="ba-a"><span class="galspin"></span></div>'
+      +   '<div class="baimg baa" id="ba-b"><span class="galspin"></span></div>'
+      +   '<span class="balab l">' + T('beforeW','Before') + ' · ' + fmtD(g0[3]) + '</span><span class="balab r">' + T('nowW','Now') + ' · ' + fmtD(g1[3]) + '</span>'
+      +   '<i class="bak"></i><input type="range" min="0" max="100" value="50" aria-label="' + esc(T('baDrag','Drag to compare')) + '" oninput="this.parentNode.style.setProperty(\'--x\', this.value + \'%\')">'
+      + '</div><div class="bacap"><span>' + esc(g0[2] || g0[1] || '') + '</span><span>' + esc(g1[2] || g1[1] || '') + '</span></div>'
+      + '<div class="t2" style="text-align:center;margin-top:6px">↔ ' + T('baDrag','Drag to compare') + '</div></div></section>';
+  }
+
   /* ── photo gallery ── */
   if((P.pg||[]).length){
     H += secOpen('s-photos', T('photosNav','Photos'), '🖼️', T('sitePhotos','Site Photos'), 'var(--pink)', 'var(--violet)', P.pg.length) + '<div class="gal">';
@@ -1623,6 +2119,9 @@ function render(){
       + P.pt.map(function(r){ return '<span class="pill" style="--c:var(--pink)">'+esc(r[0])+' · '+num(r[1])+'</span>'; }).join('')
       + '</div><div class="t2" style="margin-top:10px">'+T('photosNote','Photos are kept on file — ask your contractor to share them on WhatsApp.')+'</div></div></section>';
   }
+
+  /* ── v5: materials used ── */
+  H += mbSection();
 
   /* ── measurement register ── */
   if((P.ms||[]).length){
@@ -1679,7 +2178,10 @@ function render(){
       + '<div class="help">'
       + '<a style="--c1:#6366F1;--c2:#8B5CF6" href="tel:'+esc(String(co.p).replace(/[^\d+]/g,''))+'"><em>📞</em>'+T('requestCall','Request a call')+'</a>'
       + '<a style="--c1:#16A34A;--c2:#10B981" href="https://wa.me/'+cw+'?text='+mQ+'"><em>💬</em>'+T('raiseQuery','Raise a query')+'</a>'
-      + '</div></div>';
+      + '</div>'
+      + (P.o.a ? '<div class="help2"><button style="--c1:#0891B2;--c2:#10B981" onclick="iPaidOpen()"><em>💸</em>'+T('iPaid','I have paid')+'</button>'
+               + '<button style="--c1:#DB2777;--c2:#8B5CF6" onclick="reqOpen()"><em>📝</em>'+T('raiseReq','Raise a request')+'</button></div>' : '')
+      + '</div>';
   }
 
   /* ── cost summary ── */
@@ -1706,6 +2208,7 @@ function render(){
     + '<button class="hl" onclick="setLang(\''+(LANG==='ta'?'en':'ta')+'\')">'+(LANG==='ta'?'🇬🇧 English':'தமிழ்')+'</button>'
     + '<button id="themebtn" onclick="cycleTheme()">'+(THEME==='dark'?'🌙':THEME==='light'?'☀️':'🌗')+' '+thName+'</button>'
     + '<button id="printbtn" onclick="doPrint()">🖨 '+T('printSave','Print / Save PDF')+'</button>'
+    + (P.o && P.o.st ? '<button onclick="printStatement()">🧾 '+T('statement','Statement')+'</button>' : '')
     + '<button onclick="location.reload()">🔄 '+T('reload','Reload')+'</button>'
     + '<button id="a2hs" onclick="doInstall()" style="display:none">⬇ '+T('addHome','Add to Home Screen')+'</button>'
     + '</div>';
@@ -1719,7 +2222,7 @@ function render(){
     + '<div class="fine">'
     + (hasD(P.d) ? 'This passbook is a snapshot taken on '+fmtD(P.d)+'.<br>' : 'This passbook is a snapshot of your project account.<br>')
     + 'For the latest position please contact your contractor.<br>'
-    + '<span style="opacity:.7">Powered by BuildLedger · Passbook v4</span></div>'
+    + '<span style="opacity:.7">Powered by BuildLedger · Passbook v5</span></div>'
     + '</div>';
 
   $('app').innerHTML = H;
@@ -1727,6 +2230,7 @@ function render(){
   paintLive();
   animate();
   galMount();
+  baMount();
   settleNumerals();
   kpiParallax();
   scrollFx();
@@ -1845,6 +2349,23 @@ window.cycleTheme = function(){
 applyTheme();
 try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(e){}
 
+
+/* before / after: needs at least two dated site photos on different days (live cards only) */
+function baPair(){
+  var pg = P.pg || []; if(pg.length < 2 || !LIVE) return null;
+  var idx = pg.map(function(g, i){ return i; }).filter(function(i){ return hasD(pg[i][3]); });
+  if(idx.length < 2) return null;
+  idx.sort(function(a, b){ return String(pg[a][3]).localeCompare(String(pg[b][3])); });
+  var first = idx[0], last = idx[idx.length - 1];
+  return pg[first][3] === pg[last][3] ? null : [first, last];
+}
+function baMount(){
+  var BA = baPair(); if(!BA || !$('ba-s')) return;
+  var put = function(id, i){ galFetch(i).then(function(url){ var el = $(id); if(el) el.innerHTML = '<img src="' + url + '" alt="">'; }, function(){ var el = $(id); if(el) el.innerHTML = '<span style="font-size:22px;opacity:.4">⚠</span>'; }); };
+  put('ba-a', BA[0]); put('ba-b', BA[1]);
+  /* a gentle hint that it moves: glide once to 70% and back to the middle */
+  if(!REDUCED){ var s = $('ba-s'); setTimeout(function(){ s.classList.add('hint'); s.style.setProperty('--x', '70%'); setTimeout(function(){ s.style.setProperty('--x', '50%'); setTimeout(function(){ s.classList.remove('hint'); }, 700); }, 750); }, 1400); }
+}
 
 /* ── add to home screen ─────────────────────────────────────
    Turns the passbook into an icon on the customer's phone so they never have
